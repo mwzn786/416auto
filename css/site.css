@@ -153,13 +153,110 @@ h4,
 /* Reveal on scroll */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 600ms ease, transform 600ms ease;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: blur(4px);
+  will-change: transform, opacity, filter;
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+  filter: none;
+}
+
+.reveal-left {
+  transform: translate3d(-36px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(36px, 0, 0);
+}
+
+.reveal-scale {
+  transform: translate3d(0, 18px, 0) scale(0.94);
+}
+
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+.reveal-delay-4 { transition-delay: 320ms; }
+.reveal-delay-5 { transition-delay: 400ms; }
+
+.reveal-stagger > .reveal,
+.reveal-stagger > [data-reveal-child] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  filter: blur(3px);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-stagger.is-visible > .reveal,
+.reveal-stagger.is-visible > [data-reveal-child] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.reveal-stagger.is-visible > :nth-child(1) { transition-delay: 0ms; }
+.reveal-stagger.is-visible > :nth-child(2) { transition-delay: 70ms; }
+.reveal-stagger.is-visible > :nth-child(3) { transition-delay: 140ms; }
+.reveal-stagger.is-visible > :nth-child(4) { transition-delay: 210ms; }
+.reveal-stagger.is-visible > :nth-child(5) { transition-delay: 280ms; }
+.reveal-stagger.is-visible > :nth-child(6) { transition-delay: 350ms; }
+
+/* Scroll progress + section glow */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--signal-red), var(--signal-orange), var(--signal-yellow));
+  box-shadow: 0 0 12px rgba(234, 88, 12, 0.55);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.scroll-section {
+  position: relative;
+}
+
+.scroll-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(250, 204, 21, 0.35),
+    transparent
+  );
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-section.is-inview::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.parallax-slow,
+.parallax-fast {
+  will-change: transform;
 }
 
 /* Hunter spotlight */
@@ -366,11 +463,21 @@ h4,
   }
 
   .hero-media img,
-  .reveal {
+  .reveal,
+  .reveal-stagger > .reveal,
+  .reveal-stagger > [data-reveal-child],
+  .scroll-section::after,
+  .scroll-progress {
     animation: none !important;
     transition: none !important;
     opacity: 1;
     transform: none;
+    filter: none;
+    width: auto;
+  }
+
+  .scroll-progress {
+    display: none;
   }
 }
 
@@ -564,10 +671,39 @@ footer {
 .tilt-3d {
   transform-style: preserve-3d;
   transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0);
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease,
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 700ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
   position: relative;
   isolation: isolate;
+}
+
+/* Keep reveal slide direction when tilt cards first enter view */
+.tilt-3d.reveal:not(.is-visible) {
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease;
+}
+
+.tilt-3d.reveal.reveal-left:not(.is-visible) {
+  transform: translate3d(-36px, 0, 0);
+}
+
+.tilt-3d.reveal.reveal-right:not(.is-visible) {
+  transform: translate3d(36px, 0, 0);
+}
+
+.tilt-3d.reveal.reveal-scale:not(.is-visible) {
+  transform: translate3d(0, 18px, 0) scale(0.94);
+}
+
+.tilt-3d.reveal:not(.is-visible):not(.reveal-left):not(.reveal-right):not(.reveal-scale) {
+  transform: translate3d(0, 28px, 0);
 }
 
 .tilt-3d::before {
@@ -677,7 +813,9 @@ footer {
   .float-3d,
   .tilt-3d,
   .hero-media,
-  .hero-content {
+  .hero-content,
+  .parallax-slow,
+  .parallax-fast {
     animation: none !important;
     transition: none !important;
     transform: none !important;
@@ -685,7 +823,8 @@ footer {
 
   .fx-grid,
   .fx-scan,
-  .fx-orb {
+  .fx-orb,
+  .scroll-progress {
     display: none;
   }
 }
