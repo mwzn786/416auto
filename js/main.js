@@ -163,4 +163,115 @@
       }
     });
   }
+
+  /* Futuristic 3D: hero parallax + card tilt */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion) {
+    const hero = document.querySelector("[data-hero-stage]");
+    const heroMedia = document.querySelector("[data-hero-media]");
+    const heroContent = document.querySelector("[data-hero-content]");
+
+    if (hero && heroMedia && heroContent) {
+      let rafHero = 0;
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+
+      const renderHero = () => {
+        currentX += (targetX - currentX) * 0.08;
+        currentY += (targetY - currentY) * 0.08;
+        heroMedia.style.transform =
+          "translate3d(" +
+          currentX * -12 +
+          "px," +
+          currentY * -8 +
+          "px,-40px) scale(1.06)";
+        heroContent.style.transform =
+          "rotateX(" +
+          currentY * -4 +
+          "deg) rotateY(" +
+          currentX * 5 +
+          "deg) translateZ(0)";
+        rafHero = requestAnimationFrame(renderHero);
+      };
+      rafHero = requestAnimationFrame(renderHero);
+
+      hero.addEventListener(
+        "pointermove",
+        (event) => {
+          const rect = hero.getBoundingClientRect();
+          targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+          targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+        },
+        { passive: true }
+      );
+
+      hero.addEventListener("pointerleave", () => {
+        targetX = 0;
+        targetY = 0;
+      });
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          const scrolled = Math.min(window.scrollY / 500, 1);
+          heroMedia.style.filter = "saturate(" + (1 + scrolled * 0.15) + ")";
+        },
+        { passive: true }
+      );
+
+      // Keep RAF alive reference for linters / future cleanup
+      void rafHero;
+    }
+
+    const tiltCards = Array.from(document.querySelectorAll("[data-tilt]"));
+    tiltCards.forEach((card) => {
+      let frame = 0;
+      let rx = 0;
+      let ry = 0;
+      let tx = 0;
+      let ty = 0;
+
+      const paint = () => {
+        rx += (tx - rx) * 0.12;
+        ry += (ty - ry) * 0.12;
+        card.style.transform =
+          "perspective(1000px) rotateX(" +
+          rx +
+          "deg) rotateY(" +
+          ry +
+          "deg) translateZ(8px)";
+        frame = requestAnimationFrame(paint);
+      };
+
+      card.addEventListener("pointerenter", () => {
+        card.classList.add("is-tilting");
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(paint);
+      });
+
+      card.addEventListener(
+        "pointermove",
+        (event) => {
+          const rect = card.getBoundingClientRect();
+          const px = (event.clientX - rect.left) / rect.width;
+          const py = (event.clientY - rect.top) / rect.height;
+          ty = (px - 0.5) * 14;
+          tx = (0.5 - py) * 10;
+        },
+        { passive: true }
+      );
+
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("is-tilting");
+        tx = 0;
+        ty = 0;
+        window.setTimeout(() => {
+          cancelAnimationFrame(frame);
+          card.style.transform = "";
+        }, 280);
+      });
+    });
+  }
 })();
