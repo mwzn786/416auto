@@ -170,6 +170,12 @@ h4,
   border: 1px solid rgba(250, 204, 21, 0.18);
 }
 
+.safety-panel {
+  background:
+    linear-gradient(120deg, rgba(250, 204, 21, 0.1), transparent 45%),
+    linear-gradient(180deg, #151c2b, #0f1624);
+}
+
 .benefit-rail {
   display: grid;
   gap: 1rem;
