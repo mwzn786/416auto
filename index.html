@@ -194,9 +194,10 @@
   </head>
   <body class="page-atmosphere fx-3d-root font-body text-slate-100 antialiased">
     <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
     <!-- Futuristic depth layer (decorative) -->
-    <div class="fx-grid" aria-hidden="true"></div>
+    <div class="fx-grid parallax-slow" aria-hidden="true" data-parallax="0.12"></div>
     <div class="fx-scan" aria-hidden="true"></div>
     <div class="fx-orb fx-orb-a" aria-hidden="true"></div>
     <div class="fx-orb fx-orb-b" aria-hidden="true"></div>
@@ -327,8 +328,8 @@
       </section>
 
       <!-- ========== HUNTER 3D SPOTLIGHT ========== -->
-      <section id="hunter" class="mx-auto max-w-content px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="hunter-heading">
-        <div class="hunter-panel neon-edge tilt-3d reveal grid overflow-hidden rounded-xl lg:grid-cols-2" data-tilt>
+      <section id="hunter" class="scroll-section mx-auto max-w-content px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="hunter-heading">
+        <div class="hunter-panel neon-edge tilt-3d reveal reveal-left grid overflow-hidden rounded-xl lg:grid-cols-2" data-tilt>
           <div class="relative min-h-[16rem] lg:min-h-full">
             <!-- Swap: replace hunter-alignment.jpg with a photo of your Hunter rack -->
             <img
@@ -376,8 +377,8 @@
       </section>
 
       <!-- ========== ONTARIO SAFETY INSPECTION CENTRE ========== -->
-      <section id="safety" class="mx-auto max-w-content px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8" aria-labelledby="safety-heading">
-        <div class="safety-panel neon-edge tilt-3d reveal rounded-xl border border-signal-yellow/25 bg-asphalt-900/70 p-6 sm:p-8 lg:p-10" data-tilt>
+      <section id="safety" class="scroll-section mx-auto max-w-content px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8" aria-labelledby="safety-heading">
+        <div class="safety-panel neon-edge tilt-3d reveal reveal-right rounded-xl border border-signal-yellow/25 bg-asphalt-900/70 p-6 sm:p-8 lg:p-10" data-tilt>
           <p class="text-xs font-bold uppercase tracking-[0.22em] text-signal-yellow">Ontario Licensed</p>
           <h2 id="safety-heading" class="mt-2 max-w-3xl font-display text-3xl font-bold text-white sm:text-4xl">
             Ontario Safety Inspection Centre
@@ -402,7 +403,7 @@
       </section>
 
       <!-- ========== SERVICES ========== -->
-      <section id="services" class="border-y border-white/5 bg-asphalt-900/40 py-16 sm:py-20" aria-labelledby="services-heading">
+      <section id="services" class="scroll-section border-y border-white/5 bg-asphalt-900/40 py-16 sm:py-20" aria-labelledby="services-heading">
         <div class="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
           <div class="reveal max-w-2xl">
             <p class="text-xs font-bold uppercase tracking-[0.22em] text-signal-orange">Complete Auto Repair &amp; Service</p>
@@ -414,7 +415,7 @@
             </p>
           </div>
 
-          <div class="reveal mt-8">
+          <div class="reveal reveal-scale reveal-delay-1 mt-8">
             <div
               class="flex flex-wrap gap-2"
               role="tablist"
@@ -495,7 +496,7 @@
       </section>
 
       <!-- ========== WHY US ========== -->
-      <section id="why-us" class="mx-auto max-w-content px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="why-heading">
+      <section id="why-us" class="scroll-section mx-auto max-w-content px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="why-heading">
         <div class="reveal max-w-2xl">
           <p class="text-xs font-bold uppercase tracking-[0.22em] text-signal-yellow">Why Choose 416 Auto</p>
           <h2 id="why-heading" class="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
@@ -505,28 +506,28 @@
             A certified Scarborough repair facility focused on straight-talking service and precision equipment.
           </p>
         </div>
-        <div class="reveal mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          <article class="pillar tilt-3d" data-tilt>
+        <div class="reveal reveal-stagger mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="pillar tilt-3d" data-tilt data-reveal-child>
             <h3 class="font-display text-xl text-white">Certified Technicians</h3>
             <p class="mt-2 text-sm text-slate-400">Certified repair facility standards for diagnostics and mechanical work.</p>
           </article>
-          <article class="pillar tilt-3d" data-tilt>
+          <article class="pillar tilt-3d" data-tilt data-reveal-child>
             <h3 class="font-display text-xl text-white">Safety Inspection Station</h3>
             <p class="mt-2 text-sm text-slate-400">Ontario Safety Inspection Centre for official SSC certificates and transfers.</p>
           </article>
-          <article class="pillar tilt-3d" data-tilt>
+          <article class="pillar tilt-3d" data-tilt data-reveal-child>
             <h3 class="font-display text-xl text-white">Hunter 3D Equipment</h3>
             <p class="mt-2 text-sm text-slate-400">State-of-the-art alignment systems for accurate, lasting results.</p>
           </article>
-          <article class="pillar tilt-3d" data-tilt>
+          <article class="pillar tilt-3d" data-tilt data-reveal-child>
             <h3 class="font-display text-xl text-white">Honest Upfront Quotes</h3>
             <p class="mt-2 text-sm text-slate-400">Clear recommendations before work begins — no surprise invoices.</p>
           </article>
-          <article class="pillar tilt-3d" data-tilt>
+          <article class="pillar tilt-3d" data-tilt data-reveal-child>
             <h3 class="font-display text-xl text-white">Fast Turnaround</h3>
             <p class="mt-2 text-sm text-slate-400">Quick &amp; accurate service so you spend less time without your vehicle.</p>
           </article>
-          <article class="pillar tilt-3d" data-tilt>
+          <article class="pillar tilt-3d" data-tilt data-reveal-child>
             <h3 class="font-display text-xl text-white">All Makes &amp; Models</h3>
             <p class="mt-2 text-sm text-slate-400">Domestic, import, and European vehicles welcome across the GTA.</p>
           </article>
@@ -534,7 +535,7 @@
       </section>
 
       <!-- ========== REVIEWS ========== -->
-      <section id="reviews" class="border-y border-white/5 bg-asphalt-900/35 py-16 sm:py-20" aria-labelledby="reviews-heading">
+      <section id="reviews" class="scroll-section border-y border-white/5 bg-asphalt-900/35 py-16 sm:py-20" aria-labelledby="reviews-heading">
         <div class="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
           <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div class="max-w-2xl">
@@ -556,18 +557,18 @@
             </a>
           </div>
 
-          <div class="reveal mt-10 grid gap-6 md:grid-cols-3">
-            <blockquote class="review-quote py-5">
+          <div class="reveal reveal-stagger mt-10 grid gap-6 md:grid-cols-3">
+            <blockquote class="review-quote py-5" data-reveal-child>
               <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
               <p class="mt-3 text-sm text-slate-200">“Alignment fixed my pull to the right the same day. Straight steering and honest pricing.”</p>
               <footer class="mt-4 text-xs uppercase tracking-wide text-slate-500">— Scarborough driver</footer>
             </blockquote>
-            <blockquote class="review-quote py-5">
+            <blockquote class="review-quote py-5" data-reveal-child>
               <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
               <p class="mt-3 text-sm text-slate-200">“Booked a safety and oil change. Clear quote upfront and the shop kept me updated.”</p>
               <footer class="mt-4 text-xs uppercase tracking-wide text-slate-500">— Toronto customer</footer>
             </blockquote>
-            <blockquote class="review-quote py-5">
+            <blockquote class="review-quote py-5" data-reveal-child>
               <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
               <p class="mt-3 text-sm text-slate-200">“Brakes and tire balance done fast. Easy to call or text for an appointment.”</p>
               <footer class="mt-4 text-xs uppercase tracking-wide text-slate-500">— GTA regular</footer>
@@ -577,8 +578,8 @@
       </section>
 
       <!-- ========== BOOKING FORM ========== -->
-      <section id="book" class="mx-auto max-w-content px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="book-heading">
-        <div class="reveal grid gap-10 lg:grid-cols-[1fr_1.15fr]">
+      <section id="book" class="scroll-section mx-auto max-w-content px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="book-heading">
+        <div class="reveal reveal-left grid gap-10 lg:grid-cols-[1fr_1.15fr]">
           <div>
             <p class="text-xs font-bold uppercase tracking-[0.22em] text-signal-yellow">Book Now</p>
             <h2 id="book-heading" class="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
@@ -662,7 +663,7 @@
       </section>
 
       <!-- ========== LOCATION ========== -->
-      <section id="location" class="border-t border-white/5 bg-asphalt-900/50 py-16 sm:py-20" aria-labelledby="location-heading">
+      <section id="location" class="scroll-section border-t border-white/5 bg-asphalt-900/50 py-16 sm:py-20" aria-labelledby="location-heading">
         <div class="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
           <div class="reveal max-w-2xl">
             <p class="text-xs font-bold uppercase tracking-[0.22em] text-signal-orange">Location &amp; Hours</p>
@@ -671,7 +672,7 @@
             </h2>
           </div>
 
-          <div class="reveal mt-8 grid gap-8 lg:grid-cols-2">
+          <div class="reveal reveal-scale reveal-delay-1 mt-8 grid gap-8 lg:grid-cols-2">
             <div>
               <address class="not-italic">
                 <p class="font-display text-2xl text-white">416 Auto Inc.</p>

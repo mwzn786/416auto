@@ -82,8 +82,8 @@
     });
   }
 
-  /* Reveal on scroll */
-  const reveals = document.querySelectorAll(".reveal");
+  /* Reveal on scroll (+ stagger / directional variants) */
+  const reveals = document.querySelectorAll(".reveal, .reveal-stagger");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
@@ -94,12 +94,73 @@
           }
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -10% 0px" }
     );
     reveals.forEach((el) => io.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
+
+  /* Section underline when in view */
+  const scrollSections = document.querySelectorAll(".scroll-section");
+  if ("IntersectionObserver" in window && scrollSections.length) {
+    const sectionIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-inview", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.22 }
+    );
+    scrollSections.forEach((el) => sectionIo.observe(el));
+  }
+
+  /* Scroll progress bar + parallax layers (rAF, not raw scroll work) */
+  const progressEl = document.querySelector("[data-scroll-progress]");
+  const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]")).map((el) => ({
+    el,
+    speed: Number(el.getAttribute("data-parallax")) || 0.15,
+    base: "",
+  }));
+  const heroStage = document.querySelector("[data-hero-stage]");
+  const heroContentFade = document.querySelector("[data-hero-content]");
+  let scrollY = window.scrollY;
+  let ticking = false;
+
+  const readScroll = () => {
+    scrollY = window.scrollY || window.pageYOffset || 0;
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(applyScrollFx);
+    }
+  };
+
+  const applyScrollFx = () => {
+    ticking = false;
+    const doc = document.documentElement;
+    const max = Math.max(doc.scrollHeight - window.innerHeight, 1);
+    const ratio = Math.min(Math.max(scrollY / max, 0), 1);
+
+    if (progressEl) {
+      progressEl.style.width = (ratio * 100).toFixed(2) + "%";
+    }
+
+    parallaxEls.forEach((item) => {
+      const y = scrollY * item.speed;
+      item.el.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
+    });
+
+    if (heroContentFade && heroStage) {
+      const heroH = heroStage.offsetHeight || 1;
+      const fade = Math.min(Math.max(scrollY / (heroH * 0.7), 0), 1);
+      // Opacity only — transform is owned by the hero tilt handler
+      heroContentFade.style.opacity = String(1 - fade * 0.55);
+    }
+  };
+
+  window.addEventListener("scroll", readScroll, { passive: true });
+  window.addEventListener("resize", readScroll, { passive: true });
+  readScroll();
 
   /* Appointment form — HTML5 validation + local success state.
      Swap action + access key for Formspree / Web3Forms before go-live. */
