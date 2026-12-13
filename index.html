@@ -102,6 +102,13 @@
         "priceRange": "$$",
         "image": "https://416auto.com/assets/images/og-cover.jpg",
         "description": "Certified automotive repair, Hunter 3D wheel alignment, and Ontario Safety Inspection Centre in Scarborough, Toronto.",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.6",
+          "reviewCount": "56",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "824 Danforth Rd",
@@ -535,21 +542,22 @@
       </section>
 
       <!-- ========== REVIEWS ========== -->
+      <!-- Sourced from Google Maps listing for 416 Auto (824 Danforth Rd). Overall 4.6★ from 56 reviews. -->
       <section id="reviews" class="scroll-section border-y border-white/5 bg-asphalt-900/35 py-16 sm:py-20" aria-labelledby="reviews-heading">
         <div class="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
           <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div class="max-w-2xl">
-              <p class="text-xs font-bold uppercase tracking-[0.22em] text-signal-orange">Customer Reviews</p>
+              <p class="text-xs font-bold uppercase tracking-[0.22em] text-signal-orange">Google Reviews</p>
               <h2 id="reviews-heading" class="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
                 What drivers say
               </h2>
               <p class="mt-3 text-slate-300">
-                Placeholder 5-star review cards — swap in live Google Reviews when your Business Profile embed is ready.
+                <span class="text-signal-yellow font-semibold">4.6★</span> on Google from 56 reviews — here are recent 5-star highlights from our Maps listing.
               </p>
             </div>
             <a
               class="cta-primary inline-flex shrink-0 rounded-md px-5 py-3 text-sm font-bold uppercase"
-              href="https://www.google.com/maps/search/?api=1&amp;query=416+Auto+Inc+824+Danforth+Rd+Scarborough+ON"
+              href="https://www.google.com/maps/place/416+Auto/@43.7256425,-79.2540692,17z/data=!4m8!3m7!1s0x89d4cf6328c167ed:0x51f1700be9cc63dc!8m2!3d43.7256425!4d-79.2540692!9m1!1b1!16s%2Fg%2F11h1hn5v5r"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -557,21 +565,80 @@
             </a>
           </div>
 
-          <div class="reveal reveal-stagger mt-10 grid gap-6 md:grid-cols-3">
-            <blockquote class="review-quote py-5" data-reveal-child>
-              <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
-              <p class="mt-3 text-sm text-slate-200">“Alignment fixed my pull to the right the same day. Straight steering and honest pricing.”</p>
-              <footer class="mt-4 text-xs uppercase tracking-wide text-slate-500">— Scarborough driver</footer>
+          <div class="reveal reveal-stagger mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <blockquote class="review-quote neon-edge rounded-xl bg-asphalt-950/40 p-5" data-reveal-child itemscope itemtype="https://schema.org/Review">
+              <meta itemprop="itemReviewed" content="416 Auto Inc." />
+              <p class="stars" aria-label="5 out of 5 stars" itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
+                <meta itemprop="ratingValue" content="5" />
+                <meta itemprop="bestRating" content="5" />
+                ★★★★★
+              </p>
+              <p class="mt-3 text-sm text-slate-200" itemprop="reviewBody">
+                “I have been going to Asif and Sajjad at 416 Auto for over 30 years, and I would never go anywhere else! Finding an auto shop you can truly trust is rare, and this father-and-son team is the most honest, reliable, and fair around. They never try to upsell unnecessary repairs.”
+              </p>
+              <footer class="mt-4 text-xs uppercase tracking-wide text-slate-500" itemprop="author" itemscope itemtype="https://schema.org/Person">
+                — <span itemprop="name">Syed Zaidi</span> · Google
+              </footer>
             </blockquote>
-            <blockquote class="review-quote py-5" data-reveal-child>
-              <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
-              <p class="mt-3 text-sm text-slate-200">“Booked a safety and oil change. Clear quote upfront and the shop kept me updated.”</p>
-              <footer class="mt-4 text-xs uppercase tracking-wide text-slate-500">— Toronto customer</footer>
+
+            <blockquote class="review-quote neon-edge rounded-xl bg-asphalt-950/40 p-5" data-reveal-child itemscope itemtype="https://schema.org/Review">
+              <meta itemprop="itemReviewed" content="416 Auto Inc." />
+              <p class="stars" aria-label="5 out of 5 stars" itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
+                <meta itemprop="ratingValue" content="5" />
+                <meta itemprop="bestRating" content="5" />
+                ★★★★★
+              </p>
+              <p class="mt-3 text-sm text-slate-200" itemprop="reviewBody">
+                “Family owned and operated. Absolute saints. You won’t find a more honest, reliable shop with their amazing rates anywhere in the GTA. They will never push you to do extra work, will work with your budget, and will tell you what’s necessary and what can wait.”
+              </p>
+              <footer class="mt-4 text-xs uppercase tracking-wide text-slate-500" itemprop="author" itemscope itemtype="https://schema.org/Person">
+                — <span itemprop="name">Jennifer OBrien</span> · Google
+              </footer>
             </blockquote>
-            <blockquote class="review-quote py-5" data-reveal-child>
-              <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
-              <p class="mt-3 text-sm text-slate-200">“Brakes and tire balance done fast. Easy to call or text for an appointment.”</p>
-              <footer class="mt-4 text-xs uppercase tracking-wide text-slate-500">— GTA regular</footer>
+
+            <blockquote class="review-quote neon-edge rounded-xl bg-asphalt-950/40 p-5" data-reveal-child itemscope itemtype="https://schema.org/Review">
+              <meta itemprop="itemReviewed" content="416 Auto Inc." />
+              <p class="stars" aria-label="5 out of 5 stars" itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
+                <meta itemprop="ratingValue" content="5" />
+                <meta itemprop="bestRating" content="5" />
+                ★★★★★
+              </p>
+              <p class="mt-3 text-sm text-slate-200" itemprop="reviewBody">
+                “I have been using their services for over 5 years and my dad has been using it over 10 years. I highly recommend them and the professional staff. Easily able to take care of all vehicle care needs. Also started offering Ontario Safety Vehicle Inspection.”
+              </p>
+              <footer class="mt-4 text-xs uppercase tracking-wide text-slate-500" itemprop="author" itemscope itemtype="https://schema.org/Person">
+                — <span itemprop="name">Talha Malik</span> · Google
+              </footer>
+            </blockquote>
+
+            <blockquote class="review-quote neon-edge rounded-xl bg-asphalt-950/40 p-5" data-reveal-child itemscope itemtype="https://schema.org/Review">
+              <meta itemprop="itemReviewed" content="416 Auto Inc." />
+              <p class="stars" aria-label="5 out of 5 stars" itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
+                <meta itemprop="ratingValue" content="5" />
+                <meta itemprop="bestRating" content="5" />
+                ★★★★★
+              </p>
+              <p class="mt-3 text-sm text-slate-200" itemprop="reviewBody">
+                “These guys are amazing. I love the way they work. Thanks Sajjad.”
+              </p>
+              <footer class="mt-4 text-xs uppercase tracking-wide text-slate-500" itemprop="author" itemscope itemtype="https://schema.org/Person">
+                — <span itemprop="name">Syed Adnan Zaman</span> · Google
+              </footer>
+            </blockquote>
+
+            <blockquote class="review-quote neon-edge rounded-xl bg-asphalt-950/40 p-5 sm:col-span-2 lg:col-span-1" data-reveal-child itemscope itemtype="https://schema.org/Review">
+              <meta itemprop="itemReviewed" content="416 Auto Inc." />
+              <p class="stars" aria-label="5 out of 5 stars" itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
+                <meta itemprop="ratingValue" content="5" />
+                <meta itemprop="bestRating" content="5" />
+                ★★★★★
+              </p>
+              <p class="mt-3 text-sm text-slate-200" itemprop="reviewBody">
+                “As a woman with limited knowledge on vehicles, it is always a challenge to get an honest mechanic. I was referred here and the men are extremely knowledgeable, honest, and patient. If you need honesty, efficiency, and affordability — go here.”
+              </p>
+              <footer class="mt-4 text-xs uppercase tracking-wide text-slate-500" itemprop="author" itemscope itemtype="https://schema.org/Person">
+                — <span itemprop="name">Ms. Lewis</span> · Google
+              </footer>
             </blockquote>
           </div>
         </div>
